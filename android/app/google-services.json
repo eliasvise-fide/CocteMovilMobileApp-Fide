@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "352524187060",
+    "project_id": "cocte-movil",
+    "storage_bucket": "cocte-movil.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:352524187060:android:827e12d92d618f7a7d6ee1",
+        "android_client_info": {
+          "package_name": "com.mycompany.coctemovil"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCNPtY7_Lz1UvO6oI7wFYap9RyApsD2cHQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
