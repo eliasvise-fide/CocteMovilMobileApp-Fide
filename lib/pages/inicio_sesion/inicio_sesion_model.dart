@@ -1,9 +1,9 @@
 import '/flutter_flow/flutter_flow_util.dart';
 import '/index.dart';
-import 'registro_widget.dart' show RegistroWidget;
+import 'inicio_sesion_widget.dart' show InicioSesionWidget;
 import 'package:flutter/material.dart';
 
-class RegistroModel extends FlutterFlowModel<RegistroWidget> {
+class InicioSesionModel extends FlutterFlowModel<InicioSesionWidget> {
   ///  State fields for stateful widgets in this page.
 
   // State field(s) for correo widget.

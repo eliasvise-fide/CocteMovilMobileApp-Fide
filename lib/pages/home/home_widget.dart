@@ -6,8 +6,8 @@ import '/flutter_flow/flutter_flow_util.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'polished_mobile_home_page_model.dart';
-export 'polished_mobile_home_page_model.dart';
+import 'home_model.dart';
+export 'home_model.dart';
 
 /// Create a polished mobile home screen for Cócte Móvil, a mobile cocktail
 /// service for weddings, birthdays, and celebrations in Costa Rica.
@@ -74,27 +74,25 @@ export 'polished_mobile_home_page_model.dart';
 /// add ratings, testimonials, prices, fake review counts, database
 /// connections, API calls, authentication logic, or backend actions. This is
 /// a visual prototype only.
-class PolishedMobileHomePageWidget extends StatefulWidget {
-  const PolishedMobileHomePageWidget({super.key});
+class HomeWidget extends StatefulWidget {
+  const HomeWidget({super.key});
 
-  static String routeName = 'PolishedMobileHomePage';
-  static String routePath = '/polishedMobileHomePage';
+  static String routeName = 'Home';
+  static String routePath = '/home';
 
   @override
-  State<PolishedMobileHomePageWidget> createState() =>
-      _PolishedMobileHomePageWidgetState();
+  State<HomeWidget> createState() => _HomeWidgetState();
 }
 
-class _PolishedMobileHomePageWidgetState
-    extends State<PolishedMobileHomePageWidget> {
-  late PolishedMobileHomePageModel _model;
+class _HomeWidgetState extends State<HomeWidget> {
+  late HomeModel _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
     super.initState();
-    _model = createModel(context, () => PolishedMobileHomePageModel());
+    _model = createModel(context, () => HomeModel());
   }
 
   @override

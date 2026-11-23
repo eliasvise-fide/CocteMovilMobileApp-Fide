@@ -1,12 +1,10 @@
 import '/components/cocktail_card_widget.dart';
 import '/components/event_card_widget.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import 'polished_mobile_home_page_widget.dart'
-    show PolishedMobileHomePageWidget;
+import 'home_widget.dart' show HomeWidget;
 import 'package:flutter/material.dart';
 
-class PolishedMobileHomePageModel
-    extends FlutterFlowModel<PolishedMobileHomePageWidget> {
+class HomeModel extends FlutterFlowModel<HomeWidget> {
   ///  State fields for stateful widgets in this page.
 
   // Model for EventCardBoda.
