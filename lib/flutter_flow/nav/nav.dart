@@ -75,36 +75,59 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
       debugLogDiagnostics: true,
       refreshListenable: appStateNotifier,
       navigatorKey: appNavigatorKey,
-      errorBuilder: (context, state) => appStateNotifier.loggedIn
-          ? MobileReservationStoryboardPageWidget()
-          : PolishedMobileHomePageWidget(),
+      errorBuilder: (context, state) =>
+          appStateNotifier.loggedIn ? HomeWidget() : InicioSesionWidget(),
       routes: [
         FFRoute(
           name: '_initialize',
           path: '/',
-          builder: (context, _) => appStateNotifier.loggedIn
-              ? MobileReservationStoryboardPageWidget()
-              : PolishedMobileHomePageWidget(),
+          builder: (context, _) =>
+              appStateNotifier.loggedIn ? HomeWidget() : InicioSesionWidget(),
         ),
         FFRoute(
-          name: HomePageWidget.routeName,
-          path: HomePageWidget.routePath,
-          builder: (context, params) => HomePageWidget(),
+          name: InicioSesionWidget.routeName,
+          path: InicioSesionWidget.routePath,
+          builder: (context, params) => InicioSesionWidget(),
         ),
         FFRoute(
-          name: RegistroWidget.routeName,
-          path: RegistroWidget.routePath,
-          builder: (context, params) => RegistroWidget(),
+          name: HomeWidget.routeName,
+          path: HomeWidget.routePath,
+          builder: (context, params) => HomeWidget(),
         ),
         FFRoute(
-          name: MobileReservationStoryboardPageWidget.routeName,
-          path: MobileReservationStoryboardPageWidget.routePath,
-          builder: (context, params) => MobileReservationStoryboardPageWidget(),
+          name: WeddingPlansWidget.routeName,
+          path: WeddingPlansWidget.routePath,
+          builder: (context, params) => WeddingPlansWidget(),
         ),
         FFRoute(
-          name: PolishedMobileHomePageWidget.routeName,
-          path: PolishedMobileHomePageWidget.routePath,
-          builder: (context, params) => PolishedMobileHomePageWidget(),
+          name: DatosEventoWidget.routeName,
+          path: DatosEventoWidget.routePath,
+          builder: (context, params) => DatosEventoWidget(),
+        ),
+        FFRoute(
+          name: PagoYRevisionWidget.routeName,
+          path: PagoYRevisionWidget.routePath,
+          builder: (context, params) => PagoYRevisionWidget(),
+        ),
+        FFRoute(
+          name: PlanYFechaWidget.routeName,
+          path: PlanYFechaWidget.routePath,
+          builder: (context, params) => PlanYFechaWidget(),
+        ),
+        FFRoute(
+          name: WeddingPlans2Widget.routeName,
+          path: WeddingPlans2Widget.routePath,
+          builder: (context, params) => WeddingPlans2Widget(),
+        ),
+        FFRoute(
+          name: FamilyPlansWidget.routeName,
+          path: FamilyPlansWidget.routePath,
+          builder: (context, params) => FamilyPlansWidget(),
+        ),
+        FFRoute(
+          name: BirthdayPlansWidget.routeName,
+          path: BirthdayPlansWidget.routePath,
+          builder: (context, params) => BirthdayPlansWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
@@ -273,7 +296,7 @@ class FFRoute {
 
           if (requireAuth && !appStateNotifier.loggedIn) {
             appStateNotifier.setRedirectLocationIfUnset(state.uri.toString());
-            return '/polishedMobileHomePage';
+            return '/inicioSesion';
           }
           return null;
         },

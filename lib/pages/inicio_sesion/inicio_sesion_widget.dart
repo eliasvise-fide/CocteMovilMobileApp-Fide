@@ -6,28 +6,28 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'registro_model.dart';
-export 'registro_model.dart';
+import 'inicio_sesion_model.dart';
+export 'inicio_sesion_model.dart';
 
-class RegistroWidget extends StatefulWidget {
-  const RegistroWidget({super.key});
+class InicioSesionWidget extends StatefulWidget {
+  const InicioSesionWidget({super.key});
 
-  static String routeName = 'Registro';
-  static String routePath = '/registro';
+  static String routeName = 'InicioSesion';
+  static String routePath = '/inicioSesion';
 
   @override
-  State<RegistroWidget> createState() => _RegistroWidgetState();
+  State<InicioSesionWidget> createState() => _InicioSesionWidgetState();
 }
 
-class _RegistroWidgetState extends State<RegistroWidget> {
-  late RegistroModel _model;
+class _InicioSesionWidgetState extends State<InicioSesionWidget> {
+  late InicioSesionModel _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
     super.initState();
-    _model = createModel(context, () => RegistroModel());
+    _model = createModel(context, () => InicioSesionModel());
 
     _model.correoTextController ??= TextEditingController();
     _model.correoFocusNode ??= FocusNode();
@@ -104,7 +104,7 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                   padding: EdgeInsetsDirectional.fromSTEB(
                                       0.0, 14.0, 0.0, 0.0),
                                   child: Text(
-                                    'Registro',
+                                    'Inicio Sesión',
                                     textAlign: TextAlign.start,
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
@@ -527,15 +527,14 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                         return;
                                       }
 
-                                      context.goNamedAuth(
-                                          MobileReservationStoryboardPageWidget
-                                              .routeName,
+                                      context.goNamedAuth(HomeWidget.routeName,
                                           context.mounted);
                                     },
                                     text: 'Registrarse',
                                     options: FFButtonOptions(
                                       width: MediaQuery.sizeOf(context).width *
                                           1.0,
+                                      height: 35.0,
                                       padding: EdgeInsetsDirectional.fromSTEB(
                                           16.0, 0.0, 16.0, 0.0),
                                       iconPadding:
@@ -569,6 +568,61 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                       elevation: 0.0,
                                       borderRadius: BorderRadius.circular(20.0),
                                     ),
+                                  ),
+                                ),
+                                FFButtonWidget(
+                                  onPressed: () async {
+                                    GoRouter.of(context).prepareAuthEvent();
+
+                                    final user =
+                                        await authManager.signInWithEmail(
+                                      context,
+                                      _model.correoTextController.text,
+                                      _model.contrasenaTextController.text,
+                                    );
+                                    if (user == null) {
+                                      return;
+                                    }
+
+                                    context.goNamedAuth(
+                                        HomeWidget.routeName, context.mounted);
+                                  },
+                                  text: 'Ingresar',
+                                  options: FFButtonOptions(
+                                    width:
+                                        MediaQuery.sizeOf(context).width * 1.0,
+                                    height: 35.0,
+                                    padding: EdgeInsetsDirectional.fromSTEB(
+                                        16.0, 0.0, 16.0, 0.0),
+                                    iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                        0.0, 0.0, 0.0, 0.0),
+                                    color: Color(0xFFFFF9E8),
+                                    textStyle: FlutterFlowTheme.of(context)
+                                        .titleSmall
+                                        .override(
+                                          font: GoogleFonts.interTight(
+                                            fontWeight:
+                                                FlutterFlowTheme.of(context)
+                                                    .titleSmall
+                                                    .fontWeight,
+                                            fontStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .titleSmall
+                                                    .fontStyle,
+                                          ),
+                                          color: Color(0xFF090606),
+                                          letterSpacing: 0.0,
+                                          fontWeight:
+                                              FlutterFlowTheme.of(context)
+                                                  .titleSmall
+                                                  .fontWeight,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .titleSmall
+                                                  .fontStyle,
+                                        ),
+                                    elevation: 0.0,
+                                    borderRadius: BorderRadius.circular(20.0),
                                   ),
                                 ),
                               ],
