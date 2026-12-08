@@ -321,7 +321,42 @@ class _ButtonWidgetState extends State<ButtonWidget> {
                       widget.iconPresent,
                       false,
                     ))
-                      widget.icon!,
+                      Icon(
+                        Icons.add_rounded,
+                        color: valueOrDefault<Color>(
+                          () {
+                            if (valueOrDefault<String>(
+                                  widget.variant,
+                                  'primary',
+                                ) ==
+                                'secondary') {
+                              return FlutterFlowTheme.of(context).secondaryText;
+                            } else if (valueOrDefault<String>(
+                                  widget.variant,
+                                  'primary',
+                                ) ==
+                                'outline') {
+                              return FlutterFlowTheme.of(context).primaryText;
+                            } else if (valueOrDefault<String>(
+                                  widget.variant,
+                                  'primary',
+                                ) ==
+                                'ghost') {
+                              return FlutterFlowTheme.of(context).primary;
+                            } else if (valueOrDefault<String>(
+                                  widget.variant,
+                                  'primary',
+                                ) ==
+                                'destructive') {
+                              return FlutterFlowTheme.of(context).error;
+                            } else {
+                              return FlutterFlowTheme.of(context).primaryText;
+                            }
+                          }(),
+                          FlutterFlowTheme.of(context).primaryText,
+                        ),
+                        size: 16.0,
+                      ),
                     Text(
                       valueOrDefault<String>(
                         widget.content,
@@ -344,8 +379,7 @@ class _ButtonWidgetState extends State<ButtonWidget> {
                                       'primary',
                                     ) ==
                                     'secondary') {
-                                  return FlutterFlowTheme.of(context)
-                                      .onSecondary;
+                                  return FlutterFlowTheme.of(context).secondary;
                                 } else if (valueOrDefault<String>(
                                       widget.variant,
                                       'primary',
@@ -358,18 +392,19 @@ class _ButtonWidgetState extends State<ButtonWidget> {
                                       'primary',
                                     ) ==
                                     'ghost') {
-                                  return FlutterFlowTheme.of(context).primary;
+                                  return Colors.white;
                                 } else if (valueOrDefault<String>(
                                       widget.variant,
                                       'primary',
                                     ) ==
                                     'destructive') {
-                                  return FlutterFlowTheme.of(context).onError;
+                                  return Color(0xFF580404);
                                 } else {
-                                  return FlutterFlowTheme.of(context).onPrimary;
+                                  return FlutterFlowTheme.of(context)
+                                      .primaryText;
                                 }
                               }(),
-                              FlutterFlowTheme.of(context).onPrimary,
+                              FlutterFlowTheme.of(context).primaryText,
                             ),
                             letterSpacing: 0.0,
                             fontWeight: FlutterFlowTheme.of(context)
@@ -386,7 +421,42 @@ class _ButtonWidgetState extends State<ButtonWidget> {
                       widget.iconEndPresent,
                       false,
                     ))
-                      widget.iconEnd!,
+                      Icon(
+                        Icons.add_rounded,
+                        color: valueOrDefault<Color>(
+                          () {
+                            if (valueOrDefault<String>(
+                                  widget.variant,
+                                  'primary',
+                                ) ==
+                                'secondary') {
+                              return Colors.white;
+                            } else if (valueOrDefault<String>(
+                                  widget.variant,
+                                  'primary',
+                                ) ==
+                                'outline') {
+                              return FlutterFlowTheme.of(context).primaryText;
+                            } else if (valueOrDefault<String>(
+                                  widget.variant,
+                                  'primary',
+                                ) ==
+                                'ghost') {
+                              return Color(0xFF13069F);
+                            } else if (valueOrDefault<String>(
+                                  widget.variant,
+                                  'primary',
+                                ) ==
+                                'destructive') {
+                              return FlutterFlowTheme.of(context).error;
+                            } else {
+                              return Colors.white;
+                            }
+                          }(),
+                          FlutterFlowTheme.of(context).secondaryText,
+                        ),
+                        size: 16.0,
+                      ),
                   ].divide(SizedBox(width: 8.0)),
                 ),
               ),
@@ -413,7 +483,7 @@ class _ButtonWidgetState extends State<ButtonWidget> {
                           'primary',
                         ) ==
                         'secondary') {
-                      return FlutterFlowTheme.of(context).onSecondary;
+                      return FlutterFlowTheme.of(context).secondaryText;
                     } else if (valueOrDefault<String>(
                           widget.variant,
                           'primary',
@@ -431,12 +501,12 @@ class _ButtonWidgetState extends State<ButtonWidget> {
                           'primary',
                         ) ==
                         'destructive') {
-                      return FlutterFlowTheme.of(context).onError;
+                      return FlutterFlowTheme.of(context).error;
                     } else {
-                      return FlutterFlowTheme.of(context).onPrimary;
+                      return FlutterFlowTheme.of(context).primaryText;
                     }
                   }(),
-                  FlutterFlowTheme.of(context).onPrimary,
+                  FlutterFlowTheme.of(context).primaryText,
                 ),
                 backgroundColor: FlutterFlowTheme.of(context).alternate,
               ),

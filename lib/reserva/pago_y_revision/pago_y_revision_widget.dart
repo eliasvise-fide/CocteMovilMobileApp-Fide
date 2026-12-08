@@ -1,3 +1,4 @@
+import '/backend/backend.dart';
 import '/components/payment_option_widget.dart';
 import '/components/summary_row2_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
@@ -5,8 +6,10 @@ import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'pago_y_revision_model.dart';
 export 'pago_y_revision_model.dart';
 
@@ -118,6 +121,8 @@ class _PagoYRevisionWidgetState extends State<PagoYRevisionWidget> {
 
   @override
   Widget build(BuildContext context) {
+    context.watch<FFAppState>();
+
     return GestureDetector(
       onTap: () {
         FocusScope.of(context).unfocus();
@@ -154,8 +159,8 @@ class _PagoYRevisionWidgetState extends State<PagoYRevisionWidget> {
                               color: Colors.white,
                               size: 24.0,
                             ),
-                            onPressed: () {
-                              print('IconButton pressed ...');
+                            onPressed: () async {
+                              context.pushNamed(DatosEventoWidget.routeName);
                             },
                           ),
                           Text(
@@ -333,7 +338,7 @@ class _PagoYRevisionWidgetState extends State<PagoYRevisionWidget> {
                                                   safeSetState(() {}),
                                               child: SummaryRow2Widget(
                                                 label: 'Plan',
-                                                value: 'Pendiente de completar',
+                                                value: FFAppState().tipoEvento,
                                               ),
                                             ),
                                             Divider(
@@ -349,7 +354,8 @@ class _PagoYRevisionWidgetState extends State<PagoYRevisionWidget> {
                                                   safeSetState(() {}),
                                               child: SummaryRow2Widget(
                                                 label: 'Fecha del evento',
-                                                value: 'Pendiente de completar',
+                                                value: dateTimeFormat("yMMMd",
+                                                    FFAppState().fechaEvento),
                                               ),
                                             ),
                                             Divider(
@@ -365,7 +371,8 @@ class _PagoYRevisionWidgetState extends State<PagoYRevisionWidget> {
                                                   safeSetState(() {}),
                                               child: SummaryRow2Widget(
                                                 label: 'Nombre',
-                                                value: 'Pendiente de completar',
+                                                value:
+                                                    FFAppState().nombrecompleto,
                                               ),
                                             ),
                                             Divider(
@@ -381,7 +388,9 @@ class _PagoYRevisionWidgetState extends State<PagoYRevisionWidget> {
                                                   safeSetState(() {}),
                                               child: SummaryRow2Widget(
                                                 label: 'Cantidad de personas',
-                                                value: 'Pendiente de completar',
+                                                value: FFAppState()
+                                                    .cantidadpersonas
+                                                    .toString(),
                                               ),
                                             ),
                                             Divider(
@@ -397,7 +406,23 @@ class _PagoYRevisionWidgetState extends State<PagoYRevisionWidget> {
                                                   safeSetState(() {}),
                                               child: SummaryRow2Widget(
                                                 label: 'Correo electrónico',
-                                                value: 'Pendiente de completar',
+                                                value: FFAppState().correo,
+                                              ),
+                                            ),
+                                            Divider(
+                                              height: 16.0,
+                                              thickness: 1.0,
+                                              indent: 0.0,
+                                              endIndent: 0.0,
+                                              color: Color(0xFF303033),
+                                            ),
+                                            wrapWithModel(
+                                              model: _model.summaryRowModel6,
+                                              updateCallback: () =>
+                                                  safeSetState(() {}),
+                                              child: SummaryRow2Widget(
+                                                label: 'Descripción',
+                                                value: FFAppState().descripcion,
                                               ),
                                             ),
                                           ].divide(SizedBox(height: 16.0)),
@@ -469,36 +494,58 @@ class _PagoYRevisionWidgetState extends State<PagoYRevisionWidget> {
                                       ),
                                     ].divide(SizedBox(height: 4.0)),
                                   ),
-                                  wrapWithModel(
-                                    model: _model.paymentOptionModel1,
-                                    updateCallback: () => safeSetState(() {}),
-                                    child: PaymentOptionWidget(
-                                      icon: Icon(
-                                        Icons.credit_card_rounded,
-                                        color: FlutterFlowTheme.of(context)
-                                            .primaryText,
-                                        size: 24.0,
+                                  InkWell(
+                                    splashColor: Colors.transparent,
+                                    focusColor: Colors.transparent,
+                                    hoverColor: Colors.transparent,
+                                    highlightColor: Colors.transparent,
+                                    onTap: () async {
+                                      _model.selectedPayment = 'Tarjeta';
+                                      safeSetState(() {});
+                                    },
+                                    child: wrapWithModel(
+                                      model: _model.paymentOptionModel1,
+                                      updateCallback: () => safeSetState(() {}),
+                                      child: PaymentOptionWidget(
+                                        icon: Icon(
+                                          Icons.credit_card_rounded,
+                                          color: FlutterFlowTheme.of(context)
+                                              .primaryText,
+                                          size: 24.0,
+                                        ),
+                                        selected:
+                                            _model.selectedPayment == 'Tarjeta',
+                                        title: 'Tarjeta',
+                                        subtitle:
+                                            'El pago se coordinará cuando te contacten.',
                                       ),
-                                      selected: true,
-                                      title: 'Tarjeta',
-                                      subtitle:
-                                          'El pago se coordinará cuando te contacten.',
                                     ),
                                   ),
-                                  wrapWithModel(
-                                    model: _model.paymentOptionModel2,
-                                    updateCallback: () => safeSetState(() {}),
-                                    child: PaymentOptionWidget(
-                                      icon: Icon(
-                                        Icons.payments_rounded,
-                                        color: FlutterFlowTheme.of(context)
-                                            .primaryText,
-                                        size: 24.0,
+                                  InkWell(
+                                    splashColor: Colors.transparent,
+                                    focusColor: Colors.transparent,
+                                    hoverColor: Colors.transparent,
+                                    highlightColor: Colors.transparent,
+                                    onTap: () async {
+                                      _model.selectedPayment = 'Efectivo';
+                                      safeSetState(() {});
+                                    },
+                                    child: wrapWithModel(
+                                      model: _model.paymentOptionModel2,
+                                      updateCallback: () => safeSetState(() {}),
+                                      child: PaymentOptionWidget(
+                                        icon: Icon(
+                                          Icons.payments_rounded,
+                                          color: FlutterFlowTheme.of(context)
+                                              .primaryText,
+                                          size: 24.0,
+                                        ),
+                                        selected: _model.selectedPayment ==
+                                            'Efectivo',
+                                        title: 'Efectivo',
+                                        subtitle:
+                                            'El pago se realizará cuando te contacten.',
                                       ),
-                                      selected: false,
-                                      title: 'Efectivo',
-                                      subtitle:
-                                          'El pago se realizará cuando te contacten.',
                                     ),
                                   ),
                                   Container(
@@ -541,8 +588,57 @@ class _PagoYRevisionWidgetState extends State<PagoYRevisionWidget> {
                                     children: [
                                       FFButtonWidget(
                                         onPressed: () async {
+                                          await ReservaRecord.collection
+                                              .doc()
+                                              .set(createReservaRecordData(
+                                                tipoEvento:
+                                                    FFAppState().tipoEvento,
+                                                fechaEvento:
+                                                    FFAppState().fechaEvento,
+                                                nombreCompleto:
+                                                    FFAppState().nombrecompleto,
+                                                cantidadPersonas: FFAppState()
+                                                    .cantidadpersonas,
+                                                numeroTelefono:
+                                                    FFAppState().numerotelefono,
+                                                correo: FFAppState().correo,
+                                                descripcion:
+                                                    FFAppState().descripcion,
+                                                tipoPago:
+                                                    _model.selectedPayment,
+                                              ));
+                                          await showDialog(
+                                            context: context,
+                                            builder: (alertDialogContext) {
+                                              return AlertDialog(
+                                                title: Text('Éxito'),
+                                                content:
+                                                    Text('Reserva Registrada'),
+                                                actions: [
+                                                  TextButton(
+                                                    onPressed: () =>
+                                                        Navigator.pop(
+                                                            alertDialogContext),
+                                                    child: Text('Ok'),
+                                                  ),
+                                                ],
+                                              );
+                                            },
+                                          );
+                                          FFAppState().tipoEvento = '';
+                                          FFAppState().fechaEvento = null;
+                                          FFAppState().nombrecompleto = '';
+                                          FFAppState().cantidadpersonas = 0;
+                                          FFAppState().numerotelefono = 0;
+                                          FFAppState().correo = '';
+                                          FFAppState().tipoPago = '';
+                                          FFAppState().descripcion = '';
+                                          safeSetState(() {});
+                                          _model.selectedPayment = null;
+                                          safeSetState(() {});
+
                                           context.pushNamed(
-                                              PagoYRevisionWidget.routeName);
+                                              HomeUserWidget.routeName);
                                         },
                                         text: 'Completar',
                                         options: FFButtonOptions(

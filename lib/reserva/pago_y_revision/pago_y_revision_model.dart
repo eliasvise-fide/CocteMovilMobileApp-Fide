@@ -6,6 +6,10 @@ import 'pago_y_revision_widget.dart' show PagoYRevisionWidget;
 import 'package:flutter/material.dart';
 
 class PagoYRevisionModel extends FlutterFlowModel<PagoYRevisionWidget> {
+  ///  Local state fields for this page.
+
+  String? selectedPayment;
+
   ///  State fields for stateful widgets in this page.
 
   // Model for SummaryRow.
@@ -18,6 +22,8 @@ class PagoYRevisionModel extends FlutterFlowModel<PagoYRevisionWidget> {
   late SummaryRow2Model summaryRowModel4;
   // Model for SummaryRow.
   late SummaryRow2Model summaryRowModel5;
+  // Model for SummaryRow.
+  late SummaryRow2Model summaryRowModel6;
   // Model for PaymentOption.
   late PaymentOptionModel paymentOptionModel1;
   // Model for PaymentOption.
@@ -30,6 +36,7 @@ class PagoYRevisionModel extends FlutterFlowModel<PagoYRevisionWidget> {
     summaryRowModel3 = createModel(context, () => SummaryRow2Model());
     summaryRowModel4 = createModel(context, () => SummaryRow2Model());
     summaryRowModel5 = createModel(context, () => SummaryRow2Model());
+    summaryRowModel6 = createModel(context, () => SummaryRow2Model());
     paymentOptionModel1 = createModel(context, () => PaymentOptionModel());
     paymentOptionModel2 = createModel(context, () => PaymentOptionModel());
   }
@@ -41,6 +48,7 @@ class PagoYRevisionModel extends FlutterFlowModel<PagoYRevisionWidget> {
     summaryRowModel3.dispose();
     summaryRowModel4.dispose();
     summaryRowModel5.dispose();
+    summaryRowModel6.dispose();
     paymentOptionModel1.dispose();
     paymentOptionModel2.dispose();
   }
