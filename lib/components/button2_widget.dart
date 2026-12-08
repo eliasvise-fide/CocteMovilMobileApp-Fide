@@ -345,7 +345,7 @@ class _Button2WidgetState extends State<Button2Widget> {
                                     ) ==
                                     'secondary') {
                                   return FlutterFlowTheme.of(context)
-                                      .onSecondary;
+                                      .secondaryText;
                                 } else if (valueOrDefault<String>(
                                       widget.variant,
                                       'primary',
@@ -364,12 +364,13 @@ class _Button2WidgetState extends State<Button2Widget> {
                                       'primary',
                                     ) ==
                                     'destructive') {
-                                  return FlutterFlowTheme.of(context).onError;
+                                  return FlutterFlowTheme.of(context).error;
                                 } else {
-                                  return FlutterFlowTheme.of(context).onPrimary;
+                                  return FlutterFlowTheme.of(context)
+                                      .primaryText;
                                 }
                               }(),
-                              FlutterFlowTheme.of(context).onPrimary,
+                              FlutterFlowTheme.of(context).primaryText,
                             ),
                             letterSpacing: 0.0,
                             fontWeight: FlutterFlowTheme.of(context)
@@ -386,7 +387,42 @@ class _Button2WidgetState extends State<Button2Widget> {
                       widget.iconEndPresent,
                       false,
                     ))
-                      widget.iconEnd!,
+                      Icon(
+                        Icons.add_rounded,
+                        color: valueOrDefault<Color>(
+                          () {
+                            if (valueOrDefault<String>(
+                                  widget.variant,
+                                  'primary',
+                                ) ==
+                                'secondary') {
+                              return FlutterFlowTheme.of(context).secondaryText;
+                            } else if (valueOrDefault<String>(
+                                  widget.variant,
+                                  'primary',
+                                ) ==
+                                'outline') {
+                              return FlutterFlowTheme.of(context).primaryText;
+                            } else if (valueOrDefault<String>(
+                                  widget.variant,
+                                  'primary',
+                                ) ==
+                                'ghost') {
+                              return FlutterFlowTheme.of(context).primary;
+                            } else if (valueOrDefault<String>(
+                                  widget.variant,
+                                  'primary',
+                                ) ==
+                                'destructive') {
+                              return FlutterFlowTheme.of(context).error;
+                            } else {
+                              return FlutterFlowTheme.of(context).primaryText;
+                            }
+                          }(),
+                          FlutterFlowTheme.of(context).primaryText,
+                        ),
+                        size: 16.0,
+                      ),
                   ].divide(SizedBox(width: 8.0)),
                 ),
               ),
@@ -413,7 +449,7 @@ class _Button2WidgetState extends State<Button2Widget> {
                           'primary',
                         ) ==
                         'secondary') {
-                      return FlutterFlowTheme.of(context).onSecondary;
+                      return FlutterFlowTheme.of(context).secondaryText;
                     } else if (valueOrDefault<String>(
                           widget.variant,
                           'primary',
@@ -425,18 +461,18 @@ class _Button2WidgetState extends State<Button2Widget> {
                           'primary',
                         ) ==
                         'ghost') {
-                      return FlutterFlowTheme.of(context).primary;
+                      return Colors.white;
                     } else if (valueOrDefault<String>(
                           widget.variant,
                           'primary',
                         ) ==
                         'destructive') {
-                      return FlutterFlowTheme.of(context).onError;
+                      return FlutterFlowTheme.of(context).error;
                     } else {
-                      return FlutterFlowTheme.of(context).onPrimary;
+                      return FlutterFlowTheme.of(context).primary;
                     }
                   }(),
-                  FlutterFlowTheme.of(context).onPrimary,
+                  FlutterFlowTheme.of(context).primaryText,
                 ),
                 backgroundColor: FlutterFlowTheme.of(context).alternate,
               ),

@@ -1,6 +1,10 @@
+import '/drawer/nav_menu/nav_menu_widget.dart';
+import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/planes/plan_card5/plan_card5_widget.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
+import '/planes/plan_cumple1/plan_cumple1_widget.dart';
+import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'birthday_plans_model.dart';
@@ -367,6 +371,14 @@ class _BirthdayPlansWidgetState extends State<BirthdayPlansWidget> {
       child: Scaffold(
         key: scaffoldKey,
         backgroundColor: Color(0xFF171719),
+        drawer: Drawer(
+          elevation: 16.0,
+          child: wrapWithModel(
+            model: _model.navMenuModel,
+            updateCallback: () => safeSetState(() {}),
+            child: NavMenuWidget(),
+          ),
+        ),
         body: SingleChildScrollView(
           primary: false,
           child: Column(
@@ -388,10 +400,19 @@ class _BirthdayPlansWidgetState extends State<BirthdayPlansWidget> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        Icon(
-                          Icons.menu_rounded,
-                          color: Colors.white,
-                          size: 28.0,
+                        InkWell(
+                          splashColor: Colors.transparent,
+                          focusColor: Colors.transparent,
+                          hoverColor: Colors.transparent,
+                          highlightColor: Colors.transparent,
+                          onTap: () async {
+                            scaffoldKey.currentState!.openDrawer();
+                          },
+                          child: Icon(
+                            Icons.menu_rounded,
+                            color: Colors.white,
+                            size: 28.0,
+                          ),
                         ),
                         Text(
                           'CÓCTEL MÓVIL',
@@ -493,7 +514,7 @@ class _BirthdayPlansWidgetState extends State<BirthdayPlansWidget> {
                                           .bodyMedium
                                           .fontStyle,
                                     ),
-                                    color: Colors.white,
+                                    color: FlutterFlowTheme.of(context).primary,
                                     fontSize: 20.0,
                                     letterSpacing: 0.0,
                                     fontWeight: FlutterFlowTheme.of(context)
@@ -533,7 +554,7 @@ class _BirthdayPlansWidgetState extends State<BirthdayPlansWidget> {
                     wrapWithModel(
                       model: _model.planCardModel1,
                       updateCallback: () => safeSetState(() {}),
-                      child: PlanCard5Widget(
+                      child: PlanCumple1Widget(
                         imageDesc:
                             'https://dimg.dreamflow.cloud/v1/image/Luxury%20birthday%20cocktail%20celebration',
                         title: 'Plan Cumpleaños #1',
@@ -548,7 +569,7 @@ class _BirthdayPlansWidgetState extends State<BirthdayPlansWidget> {
                     wrapWithModel(
                       model: _model.planCardModel2,
                       updateCallback: () => safeSetState(() {}),
-                      child: PlanCard5Widget(
+                      child: PlanCumple1Widget(
                         imageDesc:
                             'https://dimg.dreamflow.cloud/v1/image/Intimate%20birthday%20drink%20celebration',
                         title: 'Plan Cumpleaños #2',
@@ -568,36 +589,54 @@ class _BirthdayPlansWidgetState extends State<BirthdayPlansWidget> {
                   padding: EdgeInsets.all(24.0),
                   child: Container(
                     child: Container(
+                      decoration: BoxDecoration(),
                       alignment: AlignmentDirectional(0.0, 0.0),
-                      child: Container(
-                        width: 140.0,
-                        height: 40.0,
-                        decoration: BoxDecoration(
-                          color: Color(0xFFE0D23E),
-                          borderRadius: BorderRadius.circular(20.0),
-                          shape: BoxShape.rectangle,
-                        ),
-                        alignment: AlignmentDirectional(0.0, 0.0),
-                        child: Text(
-                          'Reservar',
-                          style:
-                              FlutterFlowTheme.of(context).bodyMedium.override(
-                                    font: GoogleFonts.inter(
-                                      fontWeight: FontWeight.bold,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.max,
+                        mainAxisAlignment:
+                            (FFMainAxisAlignment.center).flutterValue,
+                        children: [
+                          Align(
+                            alignment: AlignmentDirectional(0.0, 0.0),
+                            child: FFButtonWidget(
+                              onPressed: () async {
+                                context.pushNamed(PlanYFechaWidget.routeName);
+                              },
+                              text: 'Reservar',
+                              options: FFButtonOptions(
+                                width: 140.0,
+                                height: 40.0,
+                                padding: EdgeInsetsDirectional.fromSTEB(
+                                    16.0, 0.0, 16.0, 0.0),
+                                iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 0.0, 0.0, 0.0),
+                                color: Color(0xFFE0D23E),
+                                textStyle: FlutterFlowTheme.of(context)
+                                    .titleSmall
+                                    .override(
+                                      font: GoogleFonts.interTight(
+                                        fontWeight: FlutterFlowTheme.of(context)
+                                            .titleSmall
+                                            .fontWeight,
+                                        fontStyle: FlutterFlowTheme.of(context)
+                                            .titleSmall
+                                            .fontStyle,
+                                      ),
+                                      color: Color(0xFF171719),
+                                      letterSpacing: 0.0,
+                                      fontWeight: FlutterFlowTheme.of(context)
+                                          .titleSmall
+                                          .fontWeight,
                                       fontStyle: FlutterFlowTheme.of(context)
-                                          .bodyMedium
+                                          .titleSmall
                                           .fontStyle,
                                     ),
-                                    color: Color(0xFF171719),
-                                    fontSize: 14.0,
-                                    letterSpacing: 0.0,
-                                    fontWeight: FontWeight.bold,
-                                    fontStyle: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .fontStyle,
-                                    lineHeight: 1.4,
-                                  ),
-                        ),
+                                elevation: 0.0,
+                                borderRadius: BorderRadius.circular(20.0),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -615,96 +654,109 @@ class _BirthdayPlansWidgetState extends State<BirthdayPlansWidget> {
                     child: Padding(
                       padding: EdgeInsets.all(16.0),
                       child: Container(
+                        decoration: BoxDecoration(),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            Container(
-                              height: 48.0,
-                              decoration: BoxDecoration(
-                                color: Color(0xFF171719),
-                                borderRadius: BorderRadius.circular(8.0),
-                                shape: BoxShape.rectangle,
-                              ),
-                              alignment: AlignmentDirectional(0.0, 0.0),
-                              child: Text(
-                                'Planes Boda',
-                                style: FlutterFlowTheme.of(context)
-                                    .bodyMedium
+                            FFButtonWidget(
+                              onPressed: () async {
+                                context.pushNamed(FamilyPlansWidget.routeName);
+                              },
+                              text: 'Planes Familiares',
+                              options: FFButtonOptions(
+                                height: 48.0,
+                                padding: EdgeInsetsDirectional.fromSTEB(
+                                    16.0, 0.0, 16.0, 0.0),
+                                iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 0.0, 0.0, 0.0),
+                                color: FlutterFlowTheme.of(context).secondary,
+                                textStyle: FlutterFlowTheme.of(context)
+                                    .titleSmall
                                     .override(
-                                      font: GoogleFonts.inter(
-                                        fontWeight: FontWeight.w500,
+                                      font: GoogleFonts.interTight(
+                                        fontWeight: FontWeight.normal,
                                         fontStyle: FlutterFlowTheme.of(context)
-                                            .bodyMedium
+                                            .titleSmall
                                             .fontStyle,
                                       ),
-                                      color: Colors.white,
+                                      color:
+                                          FlutterFlowTheme.of(context).tertiary,
                                       letterSpacing: 0.0,
-                                      fontWeight: FontWeight.w500,
+                                      fontWeight: FontWeight.normal,
                                       fontStyle: FlutterFlowTheme.of(context)
-                                          .bodyMedium
+                                          .titleSmall
                                           .fontStyle,
-                                      lineHeight: 1.4,
                                     ),
+                                elevation: 0.0,
+                                borderRadius: BorderRadius.circular(8.0),
                               ),
                             ),
-                            Container(
-                              height: 48.0,
-                              decoration: BoxDecoration(
-                                color: Color(0xFFE0D23E),
-                                borderRadius: BorderRadius.circular(8.0),
-                                shape: BoxShape.rectangle,
-                              ),
-                              alignment: AlignmentDirectional(0.0, 0.0),
-                              child: Text(
-                                'Planes Cumpleaños',
-                                style: FlutterFlowTheme.of(context)
-                                    .bodyMedium
+                            FFButtonWidget(
+                              onPressed: () async {
+                                context.pushNamed(WeddingPlansWidget.routeName);
+                              },
+                              text: 'Planes Boda',
+                              options: FFButtonOptions(
+                                height: 48.0,
+                                padding: EdgeInsetsDirectional.fromSTEB(
+                                    16.0, 0.0, 16.0, 0.0),
+                                iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 0.0, 0.0, 0.0),
+                                color: FlutterFlowTheme.of(context).secondary,
+                                textStyle: FlutterFlowTheme.of(context)
+                                    .titleSmall
                                     .override(
-                                      font: GoogleFonts.inter(
-                                        fontWeight: FontWeight.bold,
+                                      font: GoogleFonts.interTight(
+                                        fontWeight: FontWeight.normal,
                                         fontStyle: FlutterFlowTheme.of(context)
-                                            .bodyMedium
+                                            .titleSmall
                                             .fontStyle,
                                       ),
-                                      color: Color(0xFF171719),
+                                      color:
+                                          FlutterFlowTheme.of(context).tertiary,
                                       letterSpacing: 0.0,
-                                      fontWeight: FontWeight.bold,
+                                      fontWeight: FontWeight.normal,
                                       fontStyle: FlutterFlowTheme.of(context)
-                                          .bodyMedium
+                                          .titleSmall
                                           .fontStyle,
-                                      lineHeight: 1.4,
                                     ),
+                                elevation: 0.0,
+                                borderRadius: BorderRadius.circular(8.0),
                               ),
                             ),
-                            Container(
-                              height: 48.0,
-                              decoration: BoxDecoration(
-                                color: Color(0xFF171719),
-                                borderRadius: BorderRadius.circular(8.0),
-                                shape: BoxShape.rectangle,
-                              ),
-                              alignment: AlignmentDirectional(0.0, 0.0),
-                              child: Text(
-                                'Planes Familiares',
-                                style: FlutterFlowTheme.of(context)
-                                    .bodyMedium
+                            FFButtonWidget(
+                              onPressed: () {
+                                print('Button pressed ...');
+                              },
+                              text: 'Planes Cumpleaños',
+                              options: FFButtonOptions(
+                                height: 48.0,
+                                padding: EdgeInsetsDirectional.fromSTEB(
+                                    16.0, 0.0, 16.0, 0.0),
+                                iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                    0.0, 0.0, 0.0, 0.0),
+                                color: FlutterFlowTheme.of(context).primary,
+                                textStyle: FlutterFlowTheme.of(context)
+                                    .titleSmall
                                     .override(
-                                      font: GoogleFonts.inter(
-                                        fontWeight: FontWeight.w500,
+                                      font: GoogleFonts.interTight(
+                                        fontWeight: FontWeight.w600,
                                         fontStyle: FlutterFlowTheme.of(context)
-                                            .bodyMedium
+                                            .titleSmall
                                             .fontStyle,
                                       ),
-                                      color: Colors.white,
+                                      color: FlutterFlowTheme.of(context)
+                                          .secondary,
                                       letterSpacing: 0.0,
-                                      fontWeight: FontWeight.w500,
+                                      fontWeight: FontWeight.w600,
                                       fontStyle: FlutterFlowTheme.of(context)
-                                          .bodyMedium
+                                          .titleSmall
                                           .fontStyle,
-                                      lineHeight: 1.4,
                                     ),
+                                elevation: 0.0,
+                                borderRadius: BorderRadius.circular(8.0),
                               ),
                             ),
                           ].divide(SizedBox(height: 12.0)),

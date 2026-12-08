@@ -86,27 +86,27 @@ class _Button3WidgetState extends State<Button3Widget> {
                     'primary',
                   ) ==
                   'secondary') {
-                return FlutterFlowTheme.of(context).secondary;
+                return Color(0xFF33EAD7);
               } else if (valueOrDefault<String>(
                     widget.variant,
                     'primary',
                   ) ==
                   'outline') {
-                return Colors.transparent;
+                return Color(0x00060606);
               } else if (valueOrDefault<String>(
                     widget.variant,
                     'primary',
                   ) ==
                   'ghost') {
-                return Colors.transparent;
+                return Color(0x00131313);
               } else if (valueOrDefault<String>(
                     widget.variant,
                     'primary',
                   ) ==
                   'destructive') {
-                return FlutterFlowTheme.of(context).error;
+                return Color(0xFFEE3E48);
               } else {
-                return FlutterFlowTheme.of(context).primary;
+                return Color(0xFF321EE1);
               }
             }(),
             FlutterFlowTheme.of(context).primary,
@@ -321,7 +321,42 @@ class _Button3WidgetState extends State<Button3Widget> {
                       widget.iconPresent,
                       false,
                     ))
-                      widget.icon!,
+                      Icon(
+                        Icons.add_rounded,
+                        color: valueOrDefault<Color>(
+                          () {
+                            if (valueOrDefault<String>(
+                                  widget.variant,
+                                  'primary',
+                                ) ==
+                                'secondary') {
+                              return FlutterFlowTheme.of(context).secondaryText;
+                            } else if (valueOrDefault<String>(
+                                  widget.variant,
+                                  'primary',
+                                ) ==
+                                'outline') {
+                              return FlutterFlowTheme.of(context).primaryText;
+                            } else if (valueOrDefault<String>(
+                                  widget.variant,
+                                  'primary',
+                                ) ==
+                                'ghost') {
+                              return FlutterFlowTheme.of(context).primary;
+                            } else if (valueOrDefault<String>(
+                                  widget.variant,
+                                  'primary',
+                                ) ==
+                                'destructive') {
+                              return FlutterFlowTheme.of(context).error;
+                            } else {
+                              return FlutterFlowTheme.of(context).primaryText;
+                            }
+                          }(),
+                          FlutterFlowTheme.of(context).primaryText,
+                        ),
+                        size: 16.0,
+                      ),
                     Text(
                       valueOrDefault<String>(
                         widget.content,
@@ -344,32 +379,30 @@ class _Button3WidgetState extends State<Button3Widget> {
                                       'primary',
                                     ) ==
                                     'secondary') {
-                                  return FlutterFlowTheme.of(context)
-                                      .onSecondary;
+                                  return Color(0xFF95A1AC);
                                 } else if (valueOrDefault<String>(
                                       widget.variant,
                                       'primary',
                                     ) ==
                                     'outline') {
-                                  return FlutterFlowTheme.of(context)
-                                      .primaryText;
+                                  return Colors.white;
                                 } else if (valueOrDefault<String>(
                                       widget.variant,
                                       'primary',
                                     ) ==
                                     'ghost') {
-                                  return FlutterFlowTheme.of(context).primary;
+                                  return Color(0xFF4B39EF);
                                 } else if (valueOrDefault<String>(
                                       widget.variant,
                                       'primary',
                                     ) ==
                                     'destructive') {
-                                  return FlutterFlowTheme.of(context).onError;
+                                  return Color(0xFFC71820);
                                 } else {
-                                  return FlutterFlowTheme.of(context).onPrimary;
+                                  return Colors.white;
                                 }
                               }(),
-                              FlutterFlowTheme.of(context).onPrimary,
+                              FlutterFlowTheme.of(context).primaryText,
                             ),
                             letterSpacing: 0.0,
                             fontWeight: FlutterFlowTheme.of(context)
@@ -386,60 +419,55 @@ class _Button3WidgetState extends State<Button3Widget> {
                       widget.iconEndPresent,
                       false,
                     ))
-                      widget.iconEnd!,
+                      Icon(
+                        Icons.add_rounded,
+                        color: valueOrDefault<Color>(
+                          () {
+                            if (valueOrDefault<String>(
+                                  widget.variant,
+                                  'primary',
+                                ) ==
+                                'secondary') {
+                              return FlutterFlowTheme.of(context).secondaryText;
+                            } else if (valueOrDefault<String>(
+                                  widget.variant,
+                                  'primary',
+                                ) ==
+                                'outline') {
+                              return FlutterFlowTheme.of(context).primaryText;
+                            } else if (valueOrDefault<String>(
+                                  widget.variant,
+                                  'primary',
+                                ) ==
+                                'ghost') {
+                              return FlutterFlowTheme.of(context).primary;
+                            } else if (valueOrDefault<String>(
+                                  widget.variant,
+                                  'primary',
+                                ) ==
+                                'destructive') {
+                              return FlutterFlowTheme.of(context).error;
+                            } else {
+                              return FlutterFlowTheme.of(context).primaryText;
+                            }
+                          }(),
+                          FlutterFlowTheme.of(context).primaryText,
+                        ),
+                        size: 16.0,
+                      ),
                   ].divide(SizedBox(width: 8.0)),
                 ),
               ),
             ),
-            if (valueOrDefault<bool>(
-              valueOrDefault<bool>(
-                widget.loading,
-                false,
-              )
-                  ? true
-                  : false,
-              false,
-            ))
-              CircularPercentIndicator(
-                percent: 0.0,
-                radius: 7.0,
-                lineWidth: 2.0,
-                animation: true,
-                animateFromLastPercent: true,
-                progressColor: valueOrDefault<Color>(
-                  () {
-                    if (valueOrDefault<String>(
-                          widget.variant,
-                          'primary',
-                        ) ==
-                        'secondary') {
-                      return FlutterFlowTheme.of(context).onSecondary;
-                    } else if (valueOrDefault<String>(
-                          widget.variant,
-                          'primary',
-                        ) ==
-                        'outline') {
-                      return FlutterFlowTheme.of(context).primaryText;
-                    } else if (valueOrDefault<String>(
-                          widget.variant,
-                          'primary',
-                        ) ==
-                        'ghost') {
-                      return FlutterFlowTheme.of(context).primary;
-                    } else if (valueOrDefault<String>(
-                          widget.variant,
-                          'primary',
-                        ) ==
-                        'destructive') {
-                      return FlutterFlowTheme.of(context).onError;
-                    } else {
-                      return FlutterFlowTheme.of(context).onPrimary;
-                    }
-                  }(),
-                  FlutterFlowTheme.of(context).onPrimary,
-                ),
-                backgroundColor: FlutterFlowTheme.of(context).alternate,
-              ),
+            CircularPercentIndicator(
+              percent: 0.0,
+              radius: 7.0,
+              lineWidth: 2.0,
+              animation: true,
+              animateFromLastPercent: true,
+              progressColor: FlutterFlowTheme.of(context).primaryText,
+              backgroundColor: FlutterFlowTheme.of(context).alternate,
+            ),
           ],
         ),
       ),

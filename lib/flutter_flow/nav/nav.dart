@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '/auth/base_auth_user_provider.dart';
 
+import '/main.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 
@@ -76,13 +77,13 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
       refreshListenable: appStateNotifier,
       navigatorKey: appNavigatorKey,
       errorBuilder: (context, state) =>
-          appStateNotifier.loggedIn ? HomeWidget() : InicioSesionWidget(),
+          appStateNotifier.loggedIn ? NavBarPage() : InicioSesionWidget(),
       routes: [
         FFRoute(
           name: '_initialize',
           path: '/',
           builder: (context, _) =>
-              appStateNotifier.loggedIn ? HomeWidget() : InicioSesionWidget(),
+              appStateNotifier.loggedIn ? NavBarPage() : InicioSesionWidget(),
         ),
         FFRoute(
           name: InicioSesionWidget.routeName,
@@ -90,19 +91,18 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => InicioSesionWidget(),
         ),
         FFRoute(
-          name: HomeWidget.routeName,
-          path: HomeWidget.routePath,
-          builder: (context, params) => HomeWidget(),
-        ),
-        FFRoute(
-          name: WeddingPlansWidget.routeName,
-          path: WeddingPlansWidget.routePath,
-          builder: (context, params) => WeddingPlansWidget(),
+          name: HomeUserWidget.routeName,
+          path: HomeUserWidget.routePath,
+          builder: (context, params) => params.isEmpty
+              ? NavBarPage(initialPage: 'HomeUser')
+              : HomeUserWidget(),
         ),
         FFRoute(
           name: DatosEventoWidget.routeName,
           path: DatosEventoWidget.routePath,
-          builder: (context, params) => DatosEventoWidget(),
+          builder: (context, params) => params.isEmpty
+              ? NavBarPage(initialPage: 'DatosEvento')
+              : DatosEventoWidget(),
         ),
         FFRoute(
           name: PagoYRevisionWidget.routeName,
@@ -115,9 +115,9 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => PlanYFechaWidget(),
         ),
         FFRoute(
-          name: WeddingPlans2Widget.routeName,
-          path: WeddingPlans2Widget.routePath,
-          builder: (context, params) => WeddingPlans2Widget(),
+          name: WeddingPlansWidget.routeName,
+          path: WeddingPlansWidget.routePath,
+          builder: (context, params) => WeddingPlansWidget(),
         ),
         FFRoute(
           name: FamilyPlansWidget.routeName,
@@ -127,7 +127,56 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: BirthdayPlansWidget.routeName,
           path: BirthdayPlansWidget.routePath,
-          builder: (context, params) => BirthdayPlansWidget(),
+          builder: (context, params) => params.isEmpty
+              ? NavBarPage(initialPage: 'BirthdayPlans')
+              : BirthdayPlansWidget(),
+        ),
+        FFRoute(
+          name: DetalleCoctelWidget.routeName,
+          path: DetalleCoctelWidget.routePath,
+          builder: (context, params) => DetalleCoctelWidget(),
+        ),
+        FFRoute(
+          name: PreguntasFrecuentesWidget.routeName,
+          path: PreguntasFrecuentesWidget.routePath,
+          builder: (context, params) => PreguntasFrecuentesWidget(),
+        ),
+        FFRoute(
+          name: NovedadesWidget.routeName,
+          path: NovedadesWidget.routePath,
+          builder: (context, params) => NovedadesWidget(),
+        ),
+        FFRoute(
+          name: ContactenosWidget.routeName,
+          path: ContactenosWidget.routePath,
+          builder: (context, params) => params.isEmpty
+              ? NavBarPage(initialPage: 'Contactenos')
+              : ContactenosWidget(),
+        ),
+        FFRoute(
+          name: AdminHomeWidget.routeName,
+          path: AdminHomeWidget.routePath,
+          builder: (context, params) => AdminHomeWidget(),
+        ),
+        FFRoute(
+          name: CreateAccountWidget.routeName,
+          path: CreateAccountWidget.routePath,
+          builder: (context, params) => CreateAccountWidget(),
+        ),
+        FFRoute(
+          name: AdminControlDeContactatenosWidget.routeName,
+          path: AdminControlDeContactatenosWidget.routePath,
+          builder: (context, params) => AdminControlDeContactatenosWidget(),
+        ),
+        FFRoute(
+          name: AdminReservasActivasWidget.routeName,
+          path: AdminReservasActivasWidget.routePath,
+          builder: (context, params) => AdminReservasActivasWidget(),
+        ),
+        FFRoute(
+          name: UserProfileWidget.routeName,
+          path: UserProfileWidget.routePath,
+          builder: (context, params) => UserProfileWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
@@ -246,6 +295,7 @@ class FFParameters {
     String paramName,
     ParamType type, {
     bool isList = false,
+    List<String>? collectionNamePath,
   }) {
     if (futureParamValues.containsKey(paramName)) {
       return futureParamValues[paramName];
@@ -263,6 +313,7 @@ class FFParameters {
       param,
       type,
       isList,
+      collectionNamePath: collectionNamePath,
     );
   }
 }

@@ -5,6 +5,10 @@ import 'plan_y_fecha_widget.dart' show PlanYFechaWidget;
 import 'package:flutter/material.dart';
 
 class PlanYFechaModel extends FlutterFlowModel<PlanYFechaWidget> {
+  ///  Local state fields for this page.
+
+  String? selectedService;
+
   ///  State fields for stateful widgets in this page.
 
   // Model for PlanCard.
@@ -13,6 +17,8 @@ class PlanYFechaModel extends FlutterFlowModel<PlanYFechaWidget> {
   late PlanCard3Model planCardModel2;
   // Model for PlanCard.
   late PlanCard3Model planCardModel3;
+  // State field(s) for Calendar widget.
+  DateTime? calendarSelectedDay;
 
   @override
   void initState(BuildContext context) {

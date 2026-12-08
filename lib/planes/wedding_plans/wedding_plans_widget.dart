@@ -1,7 +1,11 @@
+import '/drawer/nav_menu/nav_menu_widget.dart';
+import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/planes/plan_card2/plan_card2_widget.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
+import '/planes/wedding_plan_card2/wedding_plan_card2_widget.dart';
+import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'wedding_plans_model.dart';
@@ -200,6 +204,18 @@ export 'wedding_plans_model.dart';
 /// 16px between card contents
 /// 24px page padding
 /// 32px between major sections
+///
+/// Use a reusable component called WeddingPlanCard with parameters:
+///
+/// planTitle
+/// peopleCount
+/// price
+/// courtesyShots
+/// serviceHours
+/// imageUrl
+/// cocktailList
+///
+/// so future wedding plans can be added without redesigning the page.
 class WeddingPlansWidget extends StatefulWidget {
   const WeddingPlansWidget({super.key});
 
@@ -238,6 +254,14 @@ class _WeddingPlansWidgetState extends State<WeddingPlansWidget> {
       child: Scaffold(
         key: scaffoldKey,
         backgroundColor: Color(0xFF171719),
+        drawer: Drawer(
+          elevation: 16.0,
+          child: wrapWithModel(
+            model: _model.navMenuModel,
+            updateCallback: () => safeSetState(() {}),
+            child: NavMenuWidget(),
+          ),
+        ),
         body: Column(
           mainAxisSize: MainAxisSize.max,
           mainAxisAlignment: MainAxisAlignment.start,
@@ -248,67 +272,75 @@ class _WeddingPlansWidgetState extends State<WeddingPlansWidget> {
                 color: Color(0xFF171719),
                 shape: BoxShape.rectangle,
               ),
-              child: Padding(
-                padding: EdgeInsetsDirectional.fromSTEB(24.0, 16.0, 24.0, 16.0),
-                child: Container(
-                  child: Row(
-                    mainAxisSize: MainAxisSize.max,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      FlutterFlowIconButton(
-                        borderRadius: 8.0,
-                        buttonSize: 40.0,
-                        fillColor: Colors.transparent,
-                        icon: Icon(
-                          Icons.menu_rounded,
-                          color: Colors.white,
-                          size: 24.0,
-                        ),
-                        onPressed: () {
-                          print('IconButton pressed ...');
-                        },
-                      ),
-                      Text(
-                        'CÓCTEL MÓVIL',
-                        style:
-                            FlutterFlowTheme.of(context).titleMedium.override(
-                                  font: GoogleFonts.interTight(
-                                    fontWeight: FontWeight.bold,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Padding(
+                    padding:
+                        EdgeInsetsDirectional.fromSTEB(24.0, 16.0, 24.0, 16.0),
+                    child: Container(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.max,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          FlutterFlowIconButton(
+                            borderRadius: 8.0,
+                            buttonSize: 40.0,
+                            fillColor: Colors.transparent,
+                            icon: Icon(
+                              Icons.menu_rounded,
+                              color: Colors.white,
+                              size: 24.0,
+                            ),
+                            onPressed: () async {
+                              scaffoldKey.currentState!.openDrawer();
+                            },
+                          ),
+                          Text(
+                            'CÓCTEL MÓVIL',
+                            style: FlutterFlowTheme.of(context)
+                                .bodyMedium
+                                .override(
+                                  font: GoogleFonts.inter(
+                                    fontWeight: FontWeight.w800,
                                     fontStyle: FlutterFlowTheme.of(context)
-                                        .titleMedium
+                                        .bodyMedium
                                         .fontStyle,
                                   ),
                                   color: Colors.white,
+                                  fontSize: 18.0,
                                   letterSpacing: 0.0,
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w800,
                                   fontStyle: FlutterFlowTheme.of(context)
-                                      .titleMedium
+                                      .bodyMedium
                                       .fontStyle,
                                   lineHeight: 1.4,
                                 ),
-                      ),
-                      Container(
-                        width: 36.0,
-                        height: 36.0,
-                        decoration: BoxDecoration(
-                          color: Color(0xFF38383A),
-                          shape: BoxShape.circle,
-                        ),
-                        alignment: AlignmentDirectional(0.0, 0.0),
-                        child: Text(
-                          'AR',
-                          textAlign: TextAlign.center,
-                          maxLines: 1,
-                          style:
-                              FlutterFlowTheme.of(context).labelMedium.override(
+                          ),
+                          Container(
+                            width: 36.0,
+                            height: 36.0,
+                            decoration: BoxDecoration(
+                              color: Color(0xFFE0D23E),
+                              shape: BoxShape.circle,
+                            ),
+                            alignment: AlignmentDirectional(0.0, 0.0),
+                            child: Text(
+                              'AR',
+                              textAlign: TextAlign.center,
+                              maxLines: 1,
+                              style: FlutterFlowTheme.of(context)
+                                  .labelMedium
+                                  .override(
                                     font: GoogleFonts.inter(
                                       fontWeight: FontWeight.w600,
                                       fontStyle: FlutterFlowTheme.of(context)
                                           .labelMedium
                                           .fontStyle,
                                     ),
-                                    color: Color(0xFFE0D23E),
+                                    color: Color(0xFF171719),
                                     fontSize: 13.68,
                                     letterSpacing: 0.0,
                                     fontWeight: FontWeight.w600,
@@ -317,78 +349,21 @@ class _WeddingPlansWidgetState extends State<WeddingPlansWidget> {
                                         .fontStyle,
                                     lineHeight: 1.4,
                                   ),
-                          overflow: TextOverflow.clip,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            Container(
-              child: Padding(
-                padding: EdgeInsetsDirectional.fromSTEB(24.0, 24.0, 24.0, 12.0),
-                child: Container(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Planes Para Eventos',
-                        style: FlutterFlowTheme.of(context).bodySmall.override(
-                              font: GoogleFonts.inter(
-                                fontWeight: FontWeight.bold,
-                                fontStyle: FlutterFlowTheme.of(context)
-                                    .bodySmall
-                                    .fontStyle,
-                              ),
-                              color: Color(0xFFE0D23E),
-                              letterSpacing: 0.0,
-                              fontWeight: FontWeight.bold,
-                              fontStyle: FlutterFlowTheme.of(context)
-                                  .bodySmall
-                                  .fontStyle,
-                              lineHeight: 1.4,
-                            ),
-                      ),
-                      Text(
-                        'Planes para Bodas',
-                        style: FlutterFlowTheme.of(context)
-                            .headlineMedium
-                            .override(
-                              font: GoogleFonts.interTight(
-                                fontWeight: FontWeight.bold,
-                                fontStyle: FlutterFlowTheme.of(context)
-                                    .headlineMedium
-                                    .fontStyle,
-                              ),
-                              color: Colors.white,
-                              letterSpacing: 0.0,
-                              fontWeight: FontWeight.bold,
-                              fontStyle: FlutterFlowTheme.of(context)
-                                  .headlineMedium
-                                  .fontStyle,
-                              lineHeight: 1.4,
-                            ),
-                      ),
-                      Padding(
-                        padding:
-                            EdgeInsetsDirectional.fromSTEB(0.0, 4.0, 0.0, 0.0),
-                        child: Container(
-                          child: Container(
-                            width: 60.0,
-                            height: 2.0,
-                            decoration: BoxDecoration(
-                              color: Color(0xFFE0D23E),
-                              shape: BoxShape.rectangle,
+                              overflow: TextOverflow.clip,
                             ),
                           ),
-                        ),
+                        ],
                       ),
-                    ].divide(SizedBox(height: 4.0)),
+                    ),
                   ),
-                ),
+                  Container(
+                    height: 1.0,
+                    decoration: BoxDecoration(
+                      color: Colors.transparent,
+                      shape: BoxShape.rectangle,
+                    ),
+                  ),
+                ],
               ),
             ),
             Expanded(
@@ -407,50 +382,307 @@ class _WeddingPlansWidgetState extends State<WeddingPlansWidget> {
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              wrapWithModel(
-                                model: _model.planCardModel1,
-                                updateCallback: () => safeSetState(() {}),
-                                child: PlanCard2Widget(
-                                  imageDesc:
-                                      'https://dimg.dreamflow.cloud/v1/image/Elegant%20wedding%20cocktail%20bar%20with%20white%20flowers',
-                                  title: 'Plan Boda #1',
-                                  people: '100 Personas',
-                                  price: '₡150,000',
-                                  shots: '15 shots de cortesía',
-                                  duration: '6 horas de servicio',
-                                ),
-                              ),
-                              wrapWithModel(
-                                model: _model.planCardModel2,
-                                updateCallback: () => safeSetState(() {}),
-                                child: PlanCard2Widget(
-                                  imageDesc:
-                                      'https://dimg.dreamflow.cloud/v1/image/Luxury%20wedding%20bar%20setup%20with%20gold%20accents',
-                                  title: 'Plan Boda #2',
-                                  people: '150 Personas',
-                                  price: '₡185,000',
-                                  shots: '30 shots de cortesía',
-                                  duration: '6 horas de servicio',
-                                ),
-                              ),
-                              Container(
-                                child: Padding(
-                                  padding: EdgeInsetsDirectional.fromSTEB(
-                                      0.0, 8.0, 0.0, 32.0),
-                                  child: Container(
+                              Column(
+                                mainAxisSize: MainAxisSize.min,
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Planes Para Eventos',
+                                    style: FlutterFlowTheme.of(context)
+                                        .headlineSmall
+                                        .override(
+                                          font: GoogleFonts.interTight(
+                                            fontWeight: FontWeight.bold,
+                                            fontStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .headlineSmall
+                                                    .fontStyle,
+                                          ),
+                                          color: Colors.white,
+                                          letterSpacing: 0.0,
+                                          fontWeight: FontWeight.bold,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .headlineSmall
+                                                  .fontStyle,
+                                        ),
+                                  ),
+                                  Text(
+                                    'Planes para Bodas',
+                                    style: FlutterFlowTheme.of(context)
+                                        .titleMedium
+                                        .override(
+                                          font: GoogleFonts.interTight(
+                                            fontWeight:
+                                                FlutterFlowTheme.of(context)
+                                                    .titleMedium
+                                                    .fontWeight,
+                                            fontStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .titleMedium
+                                                    .fontStyle,
+                                          ),
+                                          color: Color(0xFFE0D23E),
+                                          letterSpacing: 0.0,
+                                          fontWeight:
+                                              FlutterFlowTheme.of(context)
+                                                  .titleMedium
+                                                  .fontWeight,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .titleMedium
+                                                  .fontStyle,
+                                          lineHeight: 1.4,
+                                        ),
+                                  ),
+                                  Padding(
+                                    padding: EdgeInsetsDirectional.fromSTEB(
+                                        0.0, 4.0, 0.0, 0.0),
                                     child: Container(
-                                      alignment: AlignmentDirectional(0.0, 0.0),
                                       child: Container(
-                                        width: 0.0,
-                                        height: 0.0,
+                                        width: 60.0,
+                                        height: 2.0,
+                                        decoration: BoxDecoration(
+                                          color: Color(0xFFE0D23E),
+                                          shape: BoxShape.rectangle,
+                                        ),
                                       ),
                                     ),
                                   ),
+                                ].divide(SizedBox(height: 4.0)),
+                              ),
+                              wrapWithModel(
+                                model: _model.weddingPlanCardModel1,
+                                updateCallback: () => safeSetState(() {}),
+                                child: WeddingPlanCard2Widget(
+                                  imageUrl:
+                                      'https://dimg.dreamflow.cloud/v1/image/elegant%20wedding%20cocktail%20bar%20gold%20accents',
+                                  planTitle: 'Plan Boda #1',
+                                  peopleCount: '100 Personas',
+                                  price: '₡150,000',
+                                  courtesyShots: '15 shots',
+                                  serviceHours: '6 horas de servicio',
+                                ),
+                              ),
+                              wrapWithModel(
+                                model: _model.weddingPlanCardModel2,
+                                updateCallback: () => safeSetState(() {}),
+                                child: WeddingPlanCard2Widget(
+                                  imageUrl:
+                                      'https://dimg.dreamflow.cloud/v1/image/luxury%20wedding%20reception%20bar%20cocktails',
+                                  planTitle: 'Plan Boda #2',
+                                  peopleCount: '150 Personas',
+                                  price: '₡185,000',
+                                  courtesyShots: '30 shots',
+                                  serviceHours: '6 horas de servicio',
+                                ),
+                              ),
+                              Container(
+                                alignment: AlignmentDirectional(0.0, 0.0),
+                                child: Container(
+                                  width: 0.0,
+                                  height: 0.0,
                                 ),
                               ),
                             ].divide(SizedBox(height: 24.0)),
+                          ),
+                        ),
+                      ),
+                      Container(
+                        decoration: BoxDecoration(),
+                        alignment: AlignmentDirectional(0.0, 0.0),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.max,
+                          mainAxisAlignment:
+                              (FFMainAxisAlignment.center).flutterValue,
+                          children: [
+                            Align(
+                              alignment: AlignmentDirectional(0.0, 0.0),
+                              child: FFButtonWidget(
+                                onPressed: () async {
+                                  context.pushNamed(PlanYFechaWidget.routeName);
+                                },
+                                text: 'Reservar',
+                                options: FFButtonOptions(
+                                  width: 140.0,
+                                  height: 40.0,
+                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                      16.0, 0.0, 16.0, 0.0),
+                                  iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                      0.0, 0.0, 0.0, 0.0),
+                                  color: Color(0xFFE0D23E),
+                                  textStyle: FlutterFlowTheme.of(context)
+                                      .titleSmall
+                                      .override(
+                                        font: GoogleFonts.interTight(
+                                          fontWeight:
+                                              FlutterFlowTheme.of(context)
+                                                  .titleSmall
+                                                  .fontWeight,
+                                          fontStyle:
+                                              FlutterFlowTheme.of(context)
+                                                  .titleSmall
+                                                  .fontStyle,
+                                        ),
+                                        color: Color(0xFF171719),
+                                        letterSpacing: 0.0,
+                                        fontWeight: FlutterFlowTheme.of(context)
+                                            .titleSmall
+                                            .fontWeight,
+                                        fontStyle: FlutterFlowTheme.of(context)
+                                            .titleSmall
+                                            .fontStyle,
+                                      ),
+                                  elevation: 0.0,
+                                  borderRadius: BorderRadius.circular(20.0),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Padding(
+                        padding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 30.0, 0.0, 0.0),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: Color(0xFF38383A),
+                            borderRadius: BorderRadius.circular(12.0),
+                            shape: BoxShape.rectangle,
+                          ),
+                          child: Padding(
+                            padding: EdgeInsets.all(16.0),
+                            child: Container(
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  FFButtonWidget(
+                                    onPressed: () async {
+                                      context.pushNamed(
+                                          FamilyPlansWidget.routeName);
+                                    },
+                                    text: 'Planes Familiares',
+                                    options: FFButtonOptions(
+                                      height: 48.0,
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          16.0, 0.0, 16.0, 0.0),
+                                      iconPadding:
+                                          EdgeInsetsDirectional.fromSTEB(
+                                              0.0, 0.0, 0.0, 0.0),
+                                      color: FlutterFlowTheme.of(context)
+                                          .secondary,
+                                      textStyle: FlutterFlowTheme.of(context)
+                                          .titleSmall
+                                          .override(
+                                            font: GoogleFonts.interTight(
+                                              fontWeight: FontWeight.normal,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .titleSmall
+                                                      .fontStyle,
+                                            ),
+                                            color: FlutterFlowTheme.of(context)
+                                                .tertiary,
+                                            letterSpacing: 0.0,
+                                            fontWeight: FontWeight.normal,
+                                            fontStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .titleSmall
+                                                    .fontStyle,
+                                          ),
+                                      elevation: 0.0,
+                                      borderRadius: BorderRadius.circular(8.0),
+                                    ),
+                                  ),
+                                  FFButtonWidget(
+                                    onPressed: () {
+                                      print('Button pressed ...');
+                                    },
+                                    text: 'Planes Boda',
+                                    options: FFButtonOptions(
+                                      height: 48.0,
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          16.0, 0.0, 16.0, 0.0),
+                                      iconPadding:
+                                          EdgeInsetsDirectional.fromSTEB(
+                                              0.0, 0.0, 0.0, 0.0),
+                                      color:
+                                          FlutterFlowTheme.of(context).primary,
+                                      textStyle: FlutterFlowTheme.of(context)
+                                          .titleSmall
+                                          .override(
+                                            font: GoogleFonts.interTight(
+                                              fontWeight:
+                                                  FlutterFlowTheme.of(context)
+                                                      .titleSmall
+                                                      .fontWeight,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .titleSmall
+                                                      .fontStyle,
+                                            ),
+                                            color: FlutterFlowTheme.of(context)
+                                                .secondary,
+                                            letterSpacing: 0.0,
+                                            fontWeight:
+                                                FlutterFlowTheme.of(context)
+                                                    .titleSmall
+                                                    .fontWeight,
+                                            fontStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .titleSmall
+                                                    .fontStyle,
+                                          ),
+                                      elevation: 0.0,
+                                      borderRadius: BorderRadius.circular(8.0),
+                                    ),
+                                  ),
+                                  FFButtonWidget(
+                                    onPressed: () async {
+                                      context.pushNamed(
+                                          BirthdayPlansWidget.routeName);
+                                    },
+                                    text: 'Planes Cumpleaños',
+                                    options: FFButtonOptions(
+                                      height: 48.0,
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          16.0, 0.0, 16.0, 0.0),
+                                      iconPadding:
+                                          EdgeInsetsDirectional.fromSTEB(
+                                              0.0, 0.0, 0.0, 0.0),
+                                      color: FlutterFlowTheme.of(context)
+                                          .secondary,
+                                      textStyle: FlutterFlowTheme.of(context)
+                                          .titleSmall
+                                          .override(
+                                            font: GoogleFonts.interTight(
+                                              fontWeight: FontWeight.normal,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .titleSmall
+                                                      .fontStyle,
+                                            ),
+                                            color: FlutterFlowTheme.of(context)
+                                                .tertiary,
+                                            letterSpacing: 0.0,
+                                            fontWeight: FontWeight.normal,
+                                            fontStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .titleSmall
+                                                    .fontStyle,
+                                          ),
+                                      elevation: 0.0,
+                                      borderRadius: BorderRadius.circular(8.0),
+                                    ),
+                                  ),
+                                ].divide(SizedBox(height: 12.0)),
+                              ),
+                            ),
                           ),
                         ),
                       ),
@@ -459,25 +691,7 @@ class _WeddingPlansWidgetState extends State<WeddingPlansWidget> {
                 ),
               ),
             ),
-            Container(
-              decoration: BoxDecoration(
-                color: Color(0xFF38383A),
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(16.0),
-                  topRight: Radius.circular(16.0),
-                ),
-                shape: BoxShape.rectangle,
-              ),
-              child: Padding(
-                padding: EdgeInsets.all(16.0),
-                child: Container(
-                  child: Container(
-                    width: 0.0,
-                    height: 0.0,
-                  ),
-                ),
-              ),
-            ),
+            Container(),
           ],
         ),
       ),
